@@ -26,6 +26,7 @@ binaries: nim-libp2p/gossipsub-bin
 	cd go-libp2p && go build -linkshared -o gossipsub-bin
 	cd rust-libp2p && cargo build
 	cd jvm-libp2p && ./gradlew installDist
+	cd dotnet-libp2p && dotnet publish -c Release --use-current-runtime --self-contained -o out
 
 # Clean all generated shadow simulation files
 clean:
@@ -83,6 +84,7 @@ test-subnet-blob:
 	uv run run.py --node_count 32 --composition rust && uv run checks/subnet_blob_msg.py latest/
 	uv run run.py --node_count 32 --composition jvm && uv run checks/subnet_blob_msg.py latest/
 	uv run run.py --node_count 32 --composition nim && uv run checks/subnet_blob_msg.py latest/
+	uv run run.py --node_count 32 --composition dotnet && uv run checks/subnet_blob_msg.py latest/
 
 	@echo "Testing impl pairs"
 	uv run run.py --node_count 32 --composition rust go && uv run checks/subnet_blob_msg.py latest/
@@ -91,9 +93,13 @@ test-subnet-blob:
 	uv run run.py --node_count 32 --composition nim go && uv run checks/subnet_blob_msg.py latest/
 	uv run run.py --node_count 32 --composition nim rust && uv run checks/subnet_blob_msg.py latest/
 	uv run run.py --node_count 32 --composition nim jvm && uv run checks/subnet_blob_msg.py latest/
+	uv run run.py --node_count 32 --composition dotnet go && uv run checks/subnet_blob_msg.py latest/
+	uv run run.py --node_count 32 --composition dotnet rust && uv run checks/subnet_blob_msg.py latest/
+	uv run run.py --node_count 32 --composition dotnet jvm && uv run checks/subnet_blob_msg.py latest/
+	uv run run.py --node_count 32 --composition dotnet nim && uv run checks/subnet_blob_msg.py latest/
 
 	@echo "Testing all"
-	uv run run.py --node_count 32 --composition go rust jvm nim && uv run checks/subnet_blob_msg.py latest/
+	uv run run.py --node_count 32 --composition go rust jvm nim dotnet && uv run checks/subnet_blob_msg.py latest/
 
 test-go:
 	# Testing partial messages
