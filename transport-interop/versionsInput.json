@@ -485,5 +485,18 @@
     ],
     "secureChannels": [],
     "muxers": []
+  },
+  {
+    "id": "haskell-v0.1",
+    "containerImageID": "ghcr.io/libp2p/test-plans/transport-interop/haskell-v0.1",
+    "transports": [
+      "tcp"
+    ],
+    "secureChannels": [
+      "noise"
+    ],
+    "muxers": [
+      "yamux"
+    ]
   }
 ]
