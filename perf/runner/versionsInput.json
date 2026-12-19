@@ -162,5 +162,13 @@
       "tcp",
       "quic-v1"
     ]
+  },
+  {
+    "id": "v0.54",
+    "implementation": "go-libp2p",
+    "transportStacks": [
+      "tcp",
+      "quic-v1"
+    ]
   }
 ]
