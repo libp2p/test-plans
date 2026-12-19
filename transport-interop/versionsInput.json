@@ -422,5 +422,23 @@
     "muxers": [
       "yamux"
     ]
+  },
+  {
+    "id": "go-v0.54",
+    "transports": [
+      "tcp",
+      "ws",
+      "wss",
+      "quic-v1",
+      "webtransport",
+      "webrtc-direct"
+    ],
+    "secureChannels": [
+      "tls",
+      "noise"
+    ],
+    "muxers": [
+      "yamux"
+    ]
   }
 ]
